@@ -1,7 +1,7 @@
-# Hosting WordCraft for the web
+# Hosting SigmaWriter for the web
 
-`wordcraft-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
-static site in `wordcraft-web-<version>/`:
+`sigmawriter-web-<version>.zip` (built by `packaging/web/package.sh`) holds a
+static site in `sigmawriter-web-<version>/`:
 
 | File | What it is |
 |---|---|
@@ -55,7 +55,7 @@ Local test: `python3 -m http.server 8765` inside the folder, then open http://lo
 ```html
 <iframe
   src="https://example.com/wordcraft/"
-  title="WordCraft word processor"
+  title="SigmaWriter word processor"
   style="width: 100%; height: 720px; border: 0;"
   allow="fullscreen; clipboard-read; clipboard-write"
   allowfullscreen>

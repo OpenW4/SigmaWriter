@@ -397,7 +397,7 @@ Prebuilt FreeBSD release archives target FreeBSD 15.1 or newer; FreeBSD 14.x is 
 
 | Build | File | Notes |
 |---|---|---|
-| Static site | `wordcraft-web-<ver>.zip` | Runs in a modern browser; host it on any static server |
+| Static site | `sigmawriter-web-<ver>.zip` | Runs in a modern browser; host it on any static server |
 
 ## The Crafting Apps
 

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="SigmaWriter" Manufacturer="OpenW4" Version="$(var.Version)"
+           UpgradeCode="8CB09E0B-EFF9-4824-9EB5-5EF19006A4A8" Scope="perMachine" Compressed="yes" Language="1033">
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of SigmaWriter is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="SigmaWriterIcon" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="SigmaWriterIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/OpenW4/SigmaWriter" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
+    <ui:WixUI Id="WixUI_Minimal" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="SigmaWriter" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="SigmaWriter" Level="1">
+      <ComponentGroupRef Id="SigmaWriterFiles" />
+      <ComponentGroupRef Id="SigmaWriterNotices" />
+      <?if $(var.HasCraftFontLicences) = 1 ?>
+      <ComponentGroupRef Id="SigmaWriterFontLicences" />
+      <?endif?>
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="SigmaWriterFiles" Directory="INSTALLFOLDER">
+      <Component Id="SigmaWriterApp" Guid="F731B68F-3E22-4D18-8770-7FDD24EF4DE6">
+        <File Id="SigmaWriterExe" Source="$(var.BinDir)\wordcraft.exe" KeyPath="yes">
+          <Shortcut Id="SigmaWriterStartMenuShortcut" Directory="ProgramMenuFolder" Name="SigmaWriter"
+                    Advertise="yes" WorkingDirectory="INSTALLFOLDER" Icon="SigmaWriterIcon" />
+        </File>
+      </Component>
+      <Component Id="SigmaWriterCli">
+        <File Id="SigmaWriterCliExe" Source="$(var.BinDir)\wordcraft-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+    <ComponentGroup Id="SigmaWriterNotices" Directory="INSTALLFOLDER">
+      <Files Include="$(var.AppNoticesDir)\**" />
+    </ComponentGroup>
+    <?if $(var.HasCraftFontLicences) = 1 ?>
+    <ComponentGroup Id="SigmaWriterFontLicences" Directory="INSTALLFOLDER">
+      <Files Include="$(var.DocsDir)\**" />
+    </ComponentGroup>
+    <?endif?>
+  </Fragment>
+</Wix>
